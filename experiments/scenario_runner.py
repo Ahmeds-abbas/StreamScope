@@ -4,6 +4,11 @@ import sys
 import time
 from datetime import datetime
 from pathlib import Path
+from uuid import uuid4
+
+
+class NetworkRestoreError(RuntimeError):
+    """The loopback bandwidth limit may still be active."""
 
 
 def load_scenario(path):
@@ -33,18 +38,37 @@ def apply_bandwidth(bandwidth_mbps):
 
 
 def clear_bandwidth():
-    subprocess.run(
-        [
-            "sudo",
-            "tc",
-            "qdisc",
-            "del",
-            "dev",
-            "lo",
-            "root",
-        ],
-        check=False,
-    )
+    try:
+        subprocess.run(
+            [
+                "sudo",
+                "tc",
+                "qdisc",
+                "del",
+                "dev",
+                "lo",
+                "root",
+            ],
+            check=False,
+        )
+
+        # A failed deletion is harmless when no root qdisc was installed.
+        # Verify our tbf limit is gone before another run can start.
+        result = subprocess.run(
+            ["tc", "qdisc", "show", "dev", "lo"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+    except OSError as error:
+        raise NetworkRestoreError(
+            "Could not verify loopback bandwidth restoration"
+        ) from error
+
+    if result.returncode != 0 or any(
+        line.startswith("qdisc tbf ") for line in result.stdout.splitlines()
+    ):
+        raise NetworkRestoreError("Could not verify loopback bandwidth restoration")
 
 
 def start_player(repo_root, telemetry_path):
@@ -70,30 +94,24 @@ def start_player(repo_root, telemetry_path):
     )
 
 
-def main():
-    if len(sys.argv) != 2:
-        print(
-            "Usage: python3 scenario_runner.py <scenario.json>"
-        )
-        return 1
-
-    scenario = load_scenario(sys.argv[1])
-
+def run_scenario(scenario_path, telemetry_path=None):
+    """Run one scenario and return its exit code and telemetry path."""
+    scenario = load_scenario(scenario_path)
     repo_root = Path(__file__).resolve().parents[1]
+    if telemetry_path is None:
+        timestamp = datetime.now().strftime("%Y%m%d-%H%M%S-%f")
+        telemetry_path = (
+            repo_root
+            / "telemetry"
+            / "runs"
+            / f"{scenario['name']}-{timestamp}-{uuid4().hex[:8]}.jsonl"
+        )
+    else:
+        telemetry_path = Path(telemetry_path)
 
-    telemetry_dir = repo_root / "telemetry" / "runs"
-    telemetry_dir.mkdir(
-        parents=True,
-        exist_ok=True,
-    )
-
-    timestamp = datetime.now().strftime(
-        "%Y%m%d-%H%M%S"
-    )
-    telemetry_path = (
-        telemetry_dir
-        / f"{scenario['name']}-{timestamp}.jsonl"
-    )
+    telemetry_path.parent.mkdir(parents=True, exist_ok=True)
+    if telemetry_path.exists():
+        raise FileExistsError(f"Telemetry file already exists: {telemetry_path}")
 
     print(f"Scenario: {scenario['name']}")
     print(
@@ -130,7 +148,7 @@ def main():
                         f"StreamScope exited early "
                         f"with code {return_code}"
                     )
-                    return return_code
+                    return return_code, telemetry_path
 
                 time.sleep(0.25)
 
@@ -143,16 +161,26 @@ def main():
             f"{return_code}"
         )
 
-        return return_code
+        return return_code, telemetry_path
 
     finally:
         print("Restoring normal network...")
-        clear_bandwidth()
+        try:
+            clear_bandwidth()
+        finally:
+            if player is not None and player.poll() is None:
+                print("Stopping StreamScope...")
+                player.terminate()
+                player.wait()
 
-        if player is not None and player.poll() is None:
-            print("Stopping StreamScope...")
-            player.terminate()
-            player.wait()
+
+def main():
+    if len(sys.argv) != 2:
+        print("Usage: python3 scenario_runner.py <scenario.json>")
+        return 1
+
+    return_code, _ = run_scenario(sys.argv[1])
+    return return_code
 
 
 if __name__ == "__main__":

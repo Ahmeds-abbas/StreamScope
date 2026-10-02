@@ -1,0 +1,159 @@
+{
+  "scenario_name": "degrading-network",
+  "scenario_file": "/home/ahmed/dev/StreamScope/scenarios/degrading.json",
+  "timestamp": "20261002-144503-306770",
+  "runs_requested": 3,
+  "runs": [
+    {
+      "run_number": 1,
+      "telemetry_file": "/home/ahmed/dev/StreamScope/telemetry/runs/degrading-network-20261002-144503-306770-cb01bc84-run-01.jsonl",
+      "exit_code": 0,
+      "metrics": {
+        "status": "Completed",
+        "duration_seconds": 64.424,
+        "event_count": 184,
+        "malformed_lines": 0,
+        "segment_attempts": 15,
+        "successful_downloads": 15,
+        "failed_attempts": 0,
+        "retries": 0,
+        "permanently_failed_segments": 0,
+        "average_throughput_mbps": 9.290080666666666,
+        "minimum_throughput_mbps": 2.967747,
+        "maximum_throughput_mbps": 22.232795,
+        "quality_choices": {
+          "360": 3,
+          "720": 8,
+          "1080": 4
+        },
+        "quality_switches": 9,
+        "final_selected_quality": 1080,
+        "time_at_each_resolution": null,
+        "startup_time_seconds": null,
+        "stall_count": null,
+        "total_stall_duration_seconds": null,
+        "minimum_observed_buffer_seconds": 0.0,
+        "average_observed_buffer_seconds": 10.444791161764707
+      },
+      "error": null
+    },
+    {
+      "run_number": 2,
+      "telemetry_file": "/home/ahmed/dev/StreamScope/telemetry/runs/degrading-network-20261002-144503-306770-cb01bc84-run-02.jsonl",
+      "exit_code": 0,
+      "metrics": {
+        "status": "Completed",
+        "duration_seconds": 63.425,
+        "event_count": 183,
+        "malformed_lines": 0,
+        "segment_attempts": 15,
+        "successful_downloads": 15,
+        "failed_attempts": 0,
+        "retries": 0,
+        "permanently_failed_segments": 0,
+        "average_throughput_mbps": 9.242068533333333,
+        "minimum_throughput_mbps": 2.980717,
+        "maximum_throughput_mbps": 23.689355,
+        "quality_choices": {
+          "360": 4,
+          "720": 7,
+          "1080": 4
+        },
+        "quality_switches": 7,
+        "final_selected_quality": 720,
+        "time_at_each_resolution": null,
+        "startup_time_seconds": null,
+        "stall_count": null,
+        "total_stall_duration_seconds": null,
+        "minimum_observed_buffer_seconds": 0.0,
+        "average_observed_buffer_seconds": 10.306637548148148
+      },
+      "error": null
+    },
+    {
+      "run_number": 3,
+      "telemetry_file": "/home/ahmed/dev/StreamScope/telemetry/runs/degrading-network-20261002-144503-306770-cb01bc84-run-03.jsonl",
+      "exit_code": 0,
+      "metrics": {
+        "status": "Completed",
+        "duration_seconds": 63.402,
+        "event_count": 182,
+        "malformed_lines": 0,
+        "segment_attempts": 15,
+        "successful_downloads": 15,
+        "failed_attempts": 0,
+        "retries": 0,
+        "permanently_failed_segments": 0,
+        "average_throughput_mbps": 9.2861926,
+        "minimum_throughput_mbps": 3.045434,
+        "maximum_throughput_mbps": 23.599215,
+        "quality_choices": {
+          "360": 4,
+          "720": 7,
+          "1080": 4
+        },
+        "quality_switches": 7,
+        "final_selected_quality": 720,
+        "time_at_each_resolution": null,
+        "startup_time_seconds": null,
+        "stall_count": null,
+        "total_stall_duration_seconds": null,
+        "minimum_observed_buffer_seconds": 0.0,
+        "average_observed_buffer_seconds": 10.29617762686567
+      },
+      "error": null
+    }
+  ],
+  "aggregate": {
+    "runs_requested": 3,
+    "completed": 3,
+    "failed_or_incomplete": 0,
+    "not_run": 0,
+    "completion_rate_percent": 100.0,
+    "numeric_metrics": {
+      "duration_seconds": {
+        "samples": 3,
+        "mean": 63.75033333333334,
+        "median": 63.425,
+        "min": 63.402,
+        "max": 64.424,
+        "p95": 64.3241
+      },
+      "average_throughput_mbps": {
+        "samples": 3,
+        "mean": 9.272780599999999,
+        "median": 9.2861926,
+        "min": 9.242068533333333,
+        "max": 9.290080666666666,
+        "p95": 9.28969186
+      },
+      "retries": {
+        "samples": 3,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "p95": 0.0
+      },
+      "failed_attempts": {
+        "samples": 3,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "p95": 0.0
+      },
+      "quality_switches": {
+        "samples": 3,
+        "mean": 7.666666666666667,
+        "median": 7.0,
+        "min": 7.0,
+        "max": 9.0,
+        "p95": 8.8
+      },
+      "startup_time_seconds": null,
+      "stall_count": null,
+      "total_stall_duration_seconds": null
+    }
+  }
+}

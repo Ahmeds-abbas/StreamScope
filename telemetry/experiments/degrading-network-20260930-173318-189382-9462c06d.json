@@ -1,0 +1,112 @@
+{
+  "scenario_name": "degrading-network",
+  "scenario_file": "/home/ahmed/dev/StreamScope/scenarios/degrading.json",
+  "timestamp": "20260930-173318-189382",
+  "runs_requested": 3,
+  "runs": [
+    {
+      "run_number": 1,
+      "telemetry_file": "/home/ahmed/dev/StreamScope/telemetry/runs/degrading-network-20260930-173318-189382-9462c06d-run-01.jsonl",
+      "exit_code": null,
+      "metrics": {
+        "status": "Incomplete",
+        "duration_seconds": null,
+        "event_count": 0,
+        "malformed_lines": 0,
+        "segment_attempts": 0,
+        "successful_downloads": 0,
+        "failed_attempts": 0,
+        "retries": 0,
+        "permanently_failed_segments": 0,
+        "average_throughput_mbps": null,
+        "minimum_throughput_mbps": null,
+        "maximum_throughput_mbps": null,
+        "quality_choices": {},
+        "quality_switches": 0,
+        "final_selected_quality": null,
+        "time_at_each_resolution": null,
+        "startup_time_seconds": null,
+        "stall_count": null,
+        "total_stall_duration_seconds": null,
+        "minimum_observed_buffer_seconds": null,
+        "average_observed_buffer_seconds": null
+      },
+      "error": "Command '['sudo', '-v']' returned non-zero exit status 1."
+    },
+    {
+      "run_number": 2,
+      "telemetry_file": "/home/ahmed/dev/StreamScope/telemetry/runs/degrading-network-20260930-173318-189382-9462c06d-run-02.jsonl",
+      "exit_code": null,
+      "metrics": {
+        "status": "Incomplete",
+        "duration_seconds": null,
+        "event_count": 0,
+        "malformed_lines": 0,
+        "segment_attempts": 0,
+        "successful_downloads": 0,
+        "failed_attempts": 0,
+        "retries": 0,
+        "permanently_failed_segments": 0,
+        "average_throughput_mbps": null,
+        "minimum_throughput_mbps": null,
+        "maximum_throughput_mbps": null,
+        "quality_choices": {},
+        "quality_switches": 0,
+        "final_selected_quality": null,
+        "time_at_each_resolution": null,
+        "startup_time_seconds": null,
+        "stall_count": null,
+        "total_stall_duration_seconds": null,
+        "minimum_observed_buffer_seconds": null,
+        "average_observed_buffer_seconds": null
+      },
+      "error": "Command '['sudo', '-v']' returned non-zero exit status 1."
+    },
+    {
+      "run_number": 3,
+      "telemetry_file": "/home/ahmed/dev/StreamScope/telemetry/runs/degrading-network-20260930-173318-189382-9462c06d-run-03.jsonl",
+      "exit_code": null,
+      "metrics": {
+        "status": "Incomplete",
+        "duration_seconds": null,
+        "event_count": 0,
+        "malformed_lines": 0,
+        "segment_attempts": 0,
+        "successful_downloads": 0,
+        "failed_attempts": 0,
+        "retries": 0,
+        "permanently_failed_segments": 0,
+        "average_throughput_mbps": null,
+        "minimum_throughput_mbps": null,
+        "maximum_throughput_mbps": null,
+        "quality_choices": {},
+        "quality_switches": 0,
+        "final_selected_quality": null,
+        "time_at_each_resolution": null,
+        "startup_time_seconds": null,
+        "stall_count": null,
+        "total_stall_duration_seconds": null,
+        "minimum_observed_buffer_seconds": null,
+        "average_observed_buffer_seconds": null
+      },
+      "error": "Command '['sudo', '-v']' returned non-zero exit status 1."
+    }
+  ],
+  "aggregate": {
+    "runs_requested": 3,
+    "completed": 0,
+    "failed_or_incomplete": 3,
+    "not_run": 0,
+    "completion_rate_percent": 0.0,
+    "numeric_metrics": {
+      "duration_seconds": null,
+      "average_throughput_mbps": null,
+      "retries": null,
+      "failed_attempts": null,
+      "quality_switches": null,
+      "startup_time_seconds": null,
+      "stall_count": null,
+      "total_stall_duration_seconds": null
+    }
+  }
+}
