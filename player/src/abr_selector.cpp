@@ -55,3 +55,47 @@ const Representation* selectRepresentation(
 
     return lowest;
 }
+
+const Representation* AbrStabilityFilter::select(
+    const Representation* candidate
+)
+{
+    if (candidate == nullptr)
+    {
+        current_ = nullptr;
+        pendingUpgrade_ = nullptr;
+        return nullptr;
+    }
+
+    if (current_ == nullptr)
+    {
+        current_ = candidate;
+        return current_;
+    }
+
+    if (candidate->bandwidth <= current_->bandwidth)
+    {
+        pendingUpgrade_ = nullptr;
+
+        if (candidate->bandwidth < current_->bandwidth)
+        {
+            current_ = candidate;
+        }
+
+        return current_;
+    }
+
+    if (pendingUpgrade_ == nullptr)
+    {
+        pendingUpgrade_ = candidate;
+        return current_;
+    }
+
+    // Both recent measurements support an upgrade. The lower candidate is
+    // the highest quality that was safe on both occasions.
+    current_ = pendingUpgrade_->bandwidth < candidate->bandwidth
+        ? pendingUpgrade_
+        : candidate;
+    pendingUpgrade_ = nullptr;
+    return current_;
+}

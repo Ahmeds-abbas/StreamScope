@@ -10,3 +10,13 @@ const Representation* selectRepresentation(
     double bufferSeconds,
     double safetyFactor = 0.80
 );
+
+class AbrStabilityFilter
+{
+public:
+    const Representation* select(const Representation* candidate);
+
+private:
+    const Representation* current_ = nullptr;
+    const Representation* pendingUpgrade_ = nullptr;
+};

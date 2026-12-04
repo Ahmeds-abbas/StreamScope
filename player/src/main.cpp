@@ -179,6 +179,7 @@ int main(int argc, char* argv[])
     constexpr double kMaxBufferSeconds = 12.0;
     constexpr int kMaxDownloadAttempts = 3;
     double latestThroughputMbps = 0.0;
+    AbrStabilityFilter abrStabilityFilter;
     gint64 previousPosition = 0;
 
     for (std::size_t segmentIndex = 0;
@@ -258,6 +259,12 @@ int main(int argc, char* argv[])
                     buffer.level()
                 );
             }
+        }
+
+        if (mode != "fixed")
+        {
+            selectedRepresentation =
+                abrStabilityFilter.select(selectedRepresentation);
         }
 
         if (selectedRepresentation == nullptr)
